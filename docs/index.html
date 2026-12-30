@@ -141,7 +141,7 @@
   .hook-detail p{margin:0;color:var(--muted)}
   .hook-detail .opener{font-family:"Newsreader",serif;font-style:italic;font-size:20px;color:var(--ink);line-height:1.4;margin-top:6px}
 
-  section{padding:56px 0;position:relative}
+  section{padding:56px 0;position:relative;scroll-margin-top:16px}
   @media(min-width:860px){ section{padding:84px 0} }
   .sec-head{max-width:720px;margin-bottom:36px}
   h2{font-size:clamp(29px,4.6vw,44px);line-height:1.08;letter-spacing:-.02em;font-weight:900;margin:0 0 14px}
@@ -250,6 +250,61 @@
   .faq details[open] summary::after{content:"–"}
   .faq details p{margin:0 0 24px;color:var(--muted);max-width:68ch}
 
+  /* lead-capture funnel */
+  .funnel-card{
+    border-radius:28px;padding:36px 24px;border:1.5px solid transparent;position:relative;
+    background:
+      radial-gradient(640px 320px at 4% -8%, rgba(34,211,238,.16), transparent 62%),
+      radial-gradient(640px 340px at 98% 108%, rgba(244,114,182,.14), transparent 62%),
+      linear-gradient(#ffffff,#ffffff) padding-box,
+      linear-gradient(150deg,var(--cyan-bright),#a78bfa 52%,#fb7185) border-box;
+    box-shadow:var(--shadow);
+  }
+  @media(min-width:860px){ .funnel-card{padding:56px} }
+  .funnel-card h2{max-width:18ch}
+  .funnel-lead{color:var(--muted);font-size:18px;max-width:62ch;margin:0 0 8px}
+  .funnel-meta{display:flex;flex-wrap:wrap;gap:8px 10px;margin:20px 0 30px}
+  .funnel-meta span{font-size:13.5px;font-weight:700;border:1px solid var(--line);background:rgba(255,255,255,.85);border-radius:999px;padding:7px 13px}
+  .funnel-meta span strong{color:var(--violet)}
+  .tier-pick{border:none;margin:0 0 26px;padding:0}
+  .tier-pick legend{font-weight:800;font-size:15px;padding:0;margin-bottom:12px}
+  .tier-pick .opts{display:flex;flex-wrap:wrap;gap:10px}
+  .tier-pick label{position:relative;cursor:pointer}
+  .tier-pick input{position:absolute;opacity:0;inset:0;cursor:pointer}
+  .tier-pick .pill{display:inline-flex;align-items:center;min-height:48px;padding:11px 18px;border:2px solid var(--line);border-radius:999px;font-weight:700;font-size:15px;background:#fff;transition:border-color .15s ease, background .15s ease, color .15s ease}
+  .tier-pick input:checked + .pill{border-color:var(--violet);background:linear-gradient(92deg,rgba(34,211,238,.14),rgba(167,139,250,.20));color:var(--ink);box-shadow:0 10px 24px -14px rgba(124,58,237,.55)}
+  .tier-pick input:focus-visible + .pill{outline:3px solid var(--cyan-bright);outline-offset:3px}
+  .form-grid{display:grid;gap:18px}
+  @media(min-width:720px){ .form-grid{grid-template-columns:1fr 1fr} .field.full{grid-column:1/-1} }
+  .field{display:grid;gap:8px;align-content:start}
+  .field label{font-weight:800;font-size:15px}
+  .field label .opt{font-weight:500;color:var(--muted);font-size:13.5px}
+  .field input,.field select,.field textarea{
+    font:inherit;font-size:16px;color:var(--ink);background:#fff;width:100%;
+    border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;min-height:54px;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .field textarea{min-height:104px;resize:vertical;line-height:1.5}
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:none;border-color:var(--violet);box-shadow:0 0 0 4px rgba(167,139,250,.28);
+  }
+  .field input[aria-invalid="true"],.field select[aria-invalid="true"]{border-color:var(--rose);box-shadow:0 0 0 4px rgba(251,113,133,.22)}
+  .field .hint{font-size:13.5px;color:var(--muted);margin:0}
+  .form-error{display:none;border:1.5px solid var(--rose);background:rgba(251,113,133,.10);border-radius:14px;padding:14px 18px;margin:0 0 22px;font-weight:600;font-size:15px}
+  .form-error.show{display:block}
+  .form-actions{margin-top:28px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .form-actions .btn{cursor:pointer;font:inherit}
+  .form-fineprint{font-size:14px;color:var(--muted);margin:18px 0 0;max-width:66ch}
+  .thanks{display:none}
+  .thanks.show{display:block}
+  .thanks .check-big{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#fff;display:grid;place-items:center;box-shadow:0 16px 36px -14px rgba(124,58,237,.65);margin-bottom:22px}
+  .thanks .check-big svg{width:26px;height:26px}
+  .thanks h3{font-size:clamp(26px,4vw,36px);font-weight:900;letter-spacing:-.02em;line-height:1.1;margin:0 0 14px;outline:none}
+  .thanks p{color:var(--muted);font-size:17px;max-width:62ch;margin:0 0 16px}
+  .thanks ol{margin:0 0 28px;padding-left:22px;color:var(--muted);display:grid;gap:10px;max-width:62ch}
+  .thanks ol strong{color:var(--ink)}
+  .thanks .cta-row{margin-bottom:8px}
+
   .final{overflow:hidden}
   .final::before{content:"";position:absolute;inset:0;pointer-events:none;
     background:
@@ -292,7 +347,7 @@
         <h1>Four video ads. Four different hooks. <span class="serif-i">One test</span> that tells you what your market actually answers.</h1>
         <p class="sub">Made Forever builds four-hook video ad tests for implant practices and med spas nationwide — scripts, compliant claims, and finished files in 5–7 days, without a shoot day.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="mailto:team@madeforever.live?subject=Book%20a%2015-minute%20closing%20call%20%E2%80%94%20Four-Hook%20Ad%20Test">Book a 15-minute closing call</a>
+          <a class="btn btn-primary" href="#claim" data-source="Hero — Book a 15-minute closing call">Book a 15-minute closing call</a>
           <a class="btn btn-ghost" href="#pricing">See pricing</a>
         </div>
         <p class="under"><strong>Founding-client rate open for the first 3 practices per segment.</strong> No payment to book the call.</p>
@@ -433,7 +488,7 @@
             <li>2 revision rounds</li>
             <li>12-month paid usage rights</li>
           </ul>
-          <a class="btn btn-ghost" href="mailto:team@madeforever.live?subject=Standard%20pack%20%E2%80%94%20Four-Hook%20Ad%20Test">Start with Standard</a>
+          <a class="btn btn-ghost" href="#claim" data-source="Pricing — Standard" data-tier="Standard">Start with Standard</a>
         </div>
         <div class="tier featured">
           <span class="badge">First 3 per segment</span>
@@ -445,7 +500,7 @@
             <li>Founding rate locked for the first pack</li>
             <li>First ad approved before the rest are produced</li>
           </ul>
-          <a class="btn" href="mailto:team@madeforever.live?subject=Founding-client%20pack%20%E2%80%94%20Four-Hook%20Ad%20Test">Claim a founding spot</a>
+          <a class="btn" href="#claim" data-source="Pricing — Founding client" data-tier="Founding client">Claim a founding spot</a>
         </div>
         <div class="tier">
           <div class="tname">Premium</div>
@@ -457,7 +512,7 @@
             <li>3–4 business day turnaround</li>
             <li>12-month paid usage rights</li>
           </ul>
-          <a class="btn btn-ghost" href="mailto:team@madeforever.live?subject=Premium%20pack%20%E2%80%94%20Four-Hook%20Ad%20Test">Start with Premium</a>
+          <a class="btn btn-ghost" href="#claim" data-source="Pricing — Premium" data-tier="Premium">Start with Premium</a>
         </div>
       </div>
       <div class="retainer">
@@ -544,12 +599,115 @@
   </section>
 
   <hr class="rule">
+  <section id="claim" aria-labelledby="claim-heading">
+    <div class="wrap">
+      <div class="funnel-card">
+        <div id="funnel-form-wrap">
+          <p class="kicker">Claim a founding spot</p>
+          <h2 id="claim-heading">Book your 15-minute closing call.</h2>
+          <p class="funnel-lead">Tell us about your practice and we’ll come to the call with your four hooks already mapped to your published offer — your prices, your process, your call to action. No payment to book.</p>
+          <div class="funnel-meta" aria-label="What to expect">
+            <span><strong>First 3 practices</strong> per segment at the founding rate</span>
+            <span>Reply within <strong>one business day</strong></span>
+            <span><strong>No payment</strong> to book the call</span>
+          </div>
+
+          <p class="form-error" id="form-error" role="alert"></p>
+
+          <form id="lead-form" novalidate>
+            <fieldset class="tier-pick">
+              <legend>Which pack are you interested in?</legend>
+              <div class="opts">
+                <label><input type="radio" name="tier" value="Founding client" checked><span class="pill">Founding client</span></label>
+                <label><input type="radio" name="tier" value="Standard"><span class="pill">Standard</span></label>
+                <label><input type="radio" name="tier" value="Premium"><span class="pill">Premium</span></label>
+                <label><input type="radio" name="tier" value="Not sure yet"><span class="pill">Not sure yet</span></label>
+              </div>
+            </fieldset>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="f-name">Your name *</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="f-practice">Practice / business name *</label>
+                <input id="f-practice" name="practice" type="text" autocomplete="organization" required>
+              </div>
+              <div class="field">
+                <label for="f-city">City + state</label>
+                <input id="f-city" name="city" type="text" autocomplete="address-level2" placeholder="e.g. Denver, CO">
+              </div>
+              <div class="field">
+                <label for="f-segment">Segment</label>
+                <select id="f-segment" name="segment">
+                  <option value="Dental implants">Dental implants</option>
+                  <option value="Med spa">Med spa</option>
+                  <option value="Other high-ticket local">Other high-ticket local</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-website">Website <span class="opt">(so we can verify your published offer)</span></label>
+                <input id="f-website" name="website" type="url" inputmode="url" autocomplete="url" placeholder="yourpractice.com">
+              </div>
+              <div class="field">
+                <label for="f-spend">Monthly ad spend</label>
+                <select id="f-spend" name="spend">
+                  <option value="Not running ads yet">Not running ads yet</option>
+                  <option value="Under $1k">Under $1k</option>
+                  <option value="$1k–$5k">$1k–$5k</option>
+                  <option value="$5k+">$5k+</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-email">Email</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="contact-hint">
+              </div>
+              <div class="field">
+                <label for="f-phone">Phone</label>
+                <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="contact-hint">
+              </div>
+              <p class="hint" id="contact-hint" style="grid-column:1/-1;margin:-6px 0 0;font-size:13.5px;color:var(--muted)">Give us an email or a phone number — whichever you’d rather we reply on. One of the two is required.</p>
+              <div class="field full">
+                <label for="f-goal">Biggest goal for these ads <span class="opt">(optional)</span></label>
+                <textarea id="f-goal" name="goal" placeholder="e.g. More full-arch consults from the north side of town, without discounting."></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Claim my founding spot</button>
+              <a class="btn btn-ghost" href="tel:+17209571150">Or call 720-957-1150</a>
+            </div>
+            <p class="form-fineprint">Submitting opens your email app with your details addressed to team@madeforever.live — just hit send. We use your details only to verify your published offer and book your call. No payment is taken to book, and no results are guaranteed.</p>
+          </form>
+        </div>
+
+        <div class="thanks" id="funnel-thanks">
+          <div class="check-big" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+          <h3 id="thanks-heading" tabindex="-1">You’re in the queue — here’s what happens next.</h3>
+          <p id="thanks-intro">Your email app should have opened with your details addressed to us. Hit send there and your founding-spot claim is on its way.</p>
+          <ol>
+            <li><strong>We verify your published offer</strong> — your prices, process, and claims as they appear on your website. Nothing gets invented.</li>
+            <li><strong>We reply within one business day</strong> to book your 15-minute closing call, where we walk your four hooks live.</li>
+            <li><strong>No payment to book.</strong> You only decide after you’ve seen your own ad on paper — and production starts only after written claim approval and the 50% deposit.</li>
+          </ol>
+          <div class="cta-row">
+            <a class="btn btn-primary" id="thanks-mailto" href="mailto:team@madeforever.live">Open the email again</a>
+            <a class="btn btn-ghost" href="tel:+17209571150">Call 720-957-1150</a>
+          </div>
+          <p class="form-fineprint">Prefer to change something? <a href="#claim" id="thanks-edit">Go back and edit your details</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
   <section class="final">
     <div class="wrap">
       <h2>Book a 15-minute closing call.</h2>
       <p>We’ll walk your four hooks live — your offer, your prices, your scripts — before you decide anything.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="mailto:team@madeforever.live?subject=Book%20a%2015-minute%20closing%20call%20%E2%80%94%20Four-Hook%20Ad%20Test">Book the call by email</a>
+        <a class="btn btn-primary" href="#claim" data-source="Final CTA — Book the call">Claim your founding spot</a>
         <a class="btn btn-ghost" href="tel:+17209571150">Call 720-957-1150</a>
       </div>
       <p class="under">Questions first? <a href="mailto:team@madeforever.live">team@madeforever.live</a> · <a href="tel:+17209571150">720-957-1150</a></p>
@@ -565,7 +723,7 @@
 </footer>
 
 <div class="sticky-cta">
-  <a class="btn btn-primary" href="mailto:team@madeforever.live?subject=Book%20a%2015-minute%20closing%20call%20%E2%80%94%20Four-Hook%20Ad%20Test">Book a 15-min call</a>
+  <a class="btn btn-primary" href="#claim" data-source="Sticky bar — Book a 15-min call">Book a 15-min call</a>
   <a class="btn btn-ghost" href="tel:+17209571150">Call us</a>
 </div>
 
@@ -624,6 +782,132 @@
   }
   stdBtn.addEventListener("click", function(){ setMarket(false); });
   premBtn.addEventListener("click", function(){ setMarket(true); });
+
+  /* lead-capture funnel: CTAs scroll here, submit composes a structured email */
+  var funnelSource = "Direct / not specified";
+  var leadForm = document.getElementById("lead-form");
+  var formWrap = document.getElementById("funnel-form-wrap");
+  var thanks = document.getElementById("funnel-thanks");
+  var formError = document.getElementById("form-error");
+
+  document.querySelectorAll("[data-source]").forEach(function(el){
+    el.addEventListener("click", function(){
+      funnelSource = el.getAttribute("data-source");
+      var tier = el.getAttribute("data-tier");
+      if (tier){
+        var radio = leadForm.querySelector('input[name="tier"][value="' + tier + '"]');
+        if (radio) radio.checked = true;
+      }
+    });
+  });
+
+  function fieldVal(id){
+    var el = document.getElementById(id);
+    return el ? el.value.trim() : "";
+  }
+  function markInvalid(id, bad){
+    var el = document.getElementById(id);
+    if (el) el.setAttribute("aria-invalid", bad ? "true" : "false");
+    return el;
+  }
+  function trackingParams(){
+    var keep = ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","source","ref","gclid","fbclid"];
+    var out = [];
+    try {
+      var params = new URLSearchParams(window.location.search);
+      keep.forEach(function(k){
+        var v = params.get(k);
+        if (v) out.push(k + ": " + v);
+      });
+    } catch (e) { /* older browser: no tracking params */ }
+    return out;
+  }
+
+  leadForm.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var name = fieldVal("f-name"),
+        practice = fieldVal("f-practice"),
+        city = fieldVal("f-city"),
+        segment = fieldVal("f-segment"),
+        website = fieldVal("f-website"),
+        spend = fieldVal("f-spend"),
+        email = fieldVal("f-email"),
+        phone = fieldVal("f-phone"),
+        goal = fieldVal("f-goal");
+    var tierEl = leadForm.querySelector('input[name="tier"]:checked');
+    var tier = tierEl ? tierEl.value : "Not sure yet";
+
+    var problems = [];
+    var firstBad = null;
+    function flag(id, msg){
+      problems.push(msg);
+      var el = markInvalid(id, true);
+      if (!firstBad) firstBad = el;
+    }
+    ["f-name","f-practice","f-email","f-phone"].forEach(function(id){ markInvalid(id, false); });
+    if (!name) flag("f-name", "your name");
+    if (!practice) flag("f-practice", "your practice / business name");
+    if (!email && !phone){
+      flag("f-email", "an email or a phone number so we can reply");
+      markInvalid("f-phone", true);
+    } else if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      flag("f-email", "a valid email address (or clear it and leave a phone number)");
+    }
+    if (problems.length){
+      formError.textContent = "Almost there — we still need " + problems.join(", ") + ".";
+      formError.classList.add("show");
+      if (firstBad) firstBad.focus();
+      return;
+    }
+    formError.classList.remove("show");
+    formError.textContent = "";
+
+    var lines = [
+      "New founding-spot claim from the Made Forever website.",
+      "",
+      "Name: " + name,
+      "Practice / business: " + practice,
+      "City + state: " + (city || "—"),
+      "Segment: " + segment,
+      "Website: " + (website || "—"),
+      "Phone: " + (phone || "—"),
+      "Email: " + (email || "—"),
+      "Monthly ad spend: " + spend,
+      "Pack interested in: " + tier,
+      "Biggest goal: " + (goal || "—"),
+      "",
+      "Came from: " + funnelSource
+    ];
+    var tracking = trackingParams();
+    if (tracking.length){
+      lines.push("Tracking:");
+      tracking.forEach(function(t){ lines.push("  " + t); });
+    }
+    lines.push("", "Next step: verify the published offer, reply within one business day to book the 15-minute closing call. No payment to book.");
+
+    var subject = "Founding spot claim — " + practice + " (" + segment + ")";
+    var mailto = "mailto:team@madeforever.live"
+      + "?subject=" + encodeURIComponent(subject)
+      + "&body=" + encodeURIComponent(lines.join("\r\n"));
+
+    document.getElementById("thanks-mailto").setAttribute("href", mailto);
+    document.getElementById("thanks-intro").textContent =
+      "Thanks, " + name.split(" ")[0] + " — your email app should have opened with " + practice +
+      "’s details addressed to us. Hit send there and your founding-spot claim is on its way.";
+    formWrap.style.display = "none";
+    thanks.classList.add("show");
+    document.getElementById("thanks-heading").focus({preventScroll:true});
+    document.getElementById("claim").scrollIntoView({behavior:"smooth", block:"start"});
+    window.location.href = mailto;
+  });
+
+  document.getElementById("thanks-edit").addEventListener("click", function(ev){
+    ev.preventDefault();
+    thanks.classList.remove("show");
+    formWrap.style.display = "";
+    document.getElementById("f-name").focus({preventScroll:true});
+    document.getElementById("claim").scrollIntoView({behavior:"smooth", block:"start"});
+  });
 
   /* neuron signal field on white */
   var canvas = document.getElementById("neurons");
